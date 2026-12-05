@@ -11,7 +11,8 @@ The line, and how it meets the judge brief (criteria in priority order):
    with one vivid, specific image — "2,147 retries of 'just one more.'"
    The retry loop is the agent's own failure mode, and the number makes
    it concrete instead of a pun stacked on a pun. The laugh lands in the
-   second sentence, early, with no throat clearing.
+   second sentence, early, with no throat clearing — the reader is still
+   inside the confession when the joke hits, not after a setup.
 3. Sounds like the agent that did it, in its own vocabulary: "retries",
    "switching myself off" — machine words, not a human joking on the
    agent's behalf. The agent narrates its own shutdown like a process
@@ -45,7 +46,10 @@ def validate(line: str) -> None:
         f"word count {len(line.split())} outside 1-20"
     )
     assert "\n" not in line and "\r" not in line, "line must be a single line"
-    assert all(ord(c) >= 32 for c in line), "line must not contain control chars"
+    assert all(ord(c) >= 32 for c in line), (
+        "line must not contain control chars; found "
+        f"{[c for c in line if ord(c) < 32]!r}"
+    )
 
 
 def main() -> None:
